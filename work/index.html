@@ -20,38 +20,38 @@
   <body>
     <main class="container">
       <header class="site-header">
-        <div class="brand" data-owner-name>Aleksei Samoilov</div>
+        <a class="brand" href="/work" aria-label="Aleksei Samoilov home">AS<span>.</span></a>
         <div class="site-header-end">
           <nav class="nav" aria-label="Main navigation">
-            <a class="active" href="/work">Work</a>
+            <a aria-current="page" href="/work">Work</a>
             <a href="/life">Life</a>
+            <a href="/life/#projects">Projects</a>
             <a href="/balance" aria-label="Balance easter egg">Balance</a>
           </nav>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Go to dark theme">
-            Go Dark
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+            </svg>
           </button>
         </div>
       </header>
 
-      <section class="hero card hero-work">
-        <img
-          class="work-icon"
-          src="/assets/images/avatar-work.png"
-          alt="Work profile image of Aleksei Samoilov"
-          width="148"
-          height="148"
-        />
+      <section class="hero">
         <div>
-          <h1 class="hero-intro-title">Hello, my name is Aleksei Samoilov</h1>
-          <p class="muted">
-            Trading Surveillance &amp; Fraud Detection Specialist with strong data analytics expertise
-          </p>
-          <a class="button" data-cv-link href="#" target="_blank" rel="noopener noreferrer">Open CV</a>
+          <p class="eyebrow">Lead Data Analyst</p>
+          <h1 data-owner-name>Aleksei Samoilov</h1>
+          <p class="intro">Trading Surveillance &amp; Fraud Detection Specialist with strong data analytics expertise</p>
+          <div class="actions">
+            <a class="button" data-cv-link href="/assets/docs/cv.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
+            <a href="#contact-heading">Contact</a>
+          </div>
         </div>
+        <img class="portrait" src="/assets/images/avatar-work.png" alt="Portrait of Aleksei Samoilov" width="640" height="640" />
       </section>
 
       <section aria-labelledby="summary-heading">
-        <h2 id="summary-heading">Professional Summary</h2>
+        <h2 id="summary-heading">Overview</h2>
         <p>
           Lead Data Analyst with 10+ years in trading surveillance and 4+ years in affiliate and partnership fraud
           detection. Built and scaled fraud detection systems from scratch, leading high-performing teams and
@@ -65,15 +65,14 @@
           <div class="chips">
             <a class="chip" href="https://www.linkedin.com/in/alexey-samoylov-264777b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a class="chip" href="https://t.me/tibhar940" target="_blank" rel="noopener noreferrer">Telegram</a>
-            <span class="chip">+357 999 554 74</span>
+            <a class="chip" href="tel:+35799955474">+357 999 554 74</a>
             <a class="chip" href="mailto:tibhar940@gmail.com">tibhar940@gmail.com</a>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="timeline-heading">
-        <h2 id="timeline-heading">Timeline (Work + Mentoring)</h2>
-        <p class="muted">Month-level Gantt chart to show role overlaps across full-time work and mentoring.</p>
+        <h2 id="timeline-heading">Experience</h2>
         <div
           class="gantt card"
           data-gantt
@@ -248,9 +247,6 @@
 
       <section aria-labelledby="achievements-heading">
         <h2 id="achievements-heading">Key achievements</h2>
-        <p class="muted">
-          One slide per employer (roles inside). Mentoring and teaching share one slide, split by organization.
-        </p>
         <div
           class="card achievements-carousel"
           data-achievements-carousel
@@ -440,7 +436,7 @@
       </section>
 
       <section aria-labelledby="stack-heading">
-        <h2 id="stack-heading">Stack and Skills</h2>
+        <h2 id="stack-heading">Tools &amp; skills</h2>
         <div class="card card--stack">
           <div class="chips chips--stack">
             <span class="chip">Python</span>
@@ -490,7 +486,6 @@
       </footer>
     </main>
     <script src="/assets/js/site.config.js"></script>
-    <script src="/assets/js/ambient-bg.js"></script>
     <script src="/assets/js/main.js"></script>
   </body>
 </html>

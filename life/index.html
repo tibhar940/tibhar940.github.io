@@ -10,7 +10,7 @@
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Personal page: life, social links, blog, and interests." />
+    <meta name="description" content="Personal page: life, projects, social links, blog, and interests." />
     <meta property="og:title" content="Life | Aleksei Samoilov" />
     <meta property="og:description" content="Personal profile, links, and interests." />
     <meta property="og:type" content="website" />
@@ -20,30 +20,47 @@
   <body>
     <main class="container">
       <header class="site-header">
-        <div class="brand" data-owner-name>Aleksei Samoilov</div>
+        <a class="brand" href="/work" aria-label="Aleksei Samoilov home">AS<span>.</span></a>
         <div class="site-header-end">
           <nav class="nav" aria-label="Main navigation">
             <a href="/work">Work</a>
-            <a class="active" href="/life">Life</a>
+            <a aria-current="page" href="/life">Life</a>
+            <a href="/life/#projects">Projects</a>
             <a href="/balance" aria-label="Balance easter egg">Balance</a>
           </nav>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Go to dark theme">
-            Go Dark
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+            </svg>
           </button>
         </div>
       </header>
 
-      <section class="hero card hero-profile">
-        <img
-          class="avatar"
-          src="/assets/images/avatar-work.png"
-          alt="Portrait of Aleksei Samoilov"
-          width="192"
-          height="192"
-        />
+      <section class="hero">
         <div>
-          <h1 class="hero-intro-title">Hi, I am <span data-owner-name>Aleksei Samoilov</span>.</h1>
-          <p class="muted">Senior Data Analyst based in Limassol, Cyprus since 2022.</p>
+          <p class="eyebrow">Outside work</p>
+          <h1 data-owner-name>Aleksei Samoilov</h1>
+          <p class="intro">I live in Limassol with my family, train for triathlons and write a personal blog in Russian.</p>
+          <div class="actions">
+            <a class="button" href="#projects">My projects</a>
+            <a data-blog-link href="https://t.me/pyureshka_s_kotletkoi">Read blog</a>
+          </div>
+        </div>
+        <img class="portrait" src="/assets/images/avatar-main.png" alt="Portrait of Aleksei Samoilov" width="640" height="640" />
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <div>
+          <article>
+            <h3><a href="https://github.com/tibhar940/isswrapper">isswrapper</a></h3>
+            <p>A Python wrapper for the Moscow Exchange ISS API. Search for securities, look up their trading boards and retrieve market data.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/tibhar940/tibhar940.github.io">Personal website</a></h3>
+            <p>I built this site with HTML, CSS and JavaScript. The <a href="/balance">Balance page</a> compares how much I write about work and life.</p>
+          </article>
         </div>
       </section>
 
@@ -68,27 +85,16 @@
       </section>
 
       <section aria-labelledby="social-heading">
-        <h2 id="social-heading">Social Links</h2>
+        <h2 id="social-heading">Elsewhere</h2>
         <ul class="social-list" data-social-links>
           <li class="social-item"><a class="social-link" href="https://t.me/tibhar940">Telegram</a></li>
         </ul>
       </section>
 
       <section aria-labelledby="blog-heading">
-        <div class="blog-row">
-          <img
-            class="blog-icon"
-            src="/assets/images/blog-icon.png"
-            alt="Blog icon"
-            width="120"
-            height="120"
-          />
-          <div>
-            <h2 id="blog-heading">Blog</h2>
-            <p>Since 2022, I have been writing a personal blog in Russian.</p>
-            <a class="button" data-blog-link href="https://replace-me.dev" target="_blank" rel="noopener noreferrer">Read Blog</a>
-          </div>
-        </div>
+        <h2 id="blog-heading">Blog</h2>
+        <p>Since 2022, I have been writing a personal blog in Russian.</p>
+        <a class="button" data-blog-link href="https://t.me/pyureshka_s_kotletkoi" target="_blank" rel="noopener noreferrer">Read Blog</a>
       </section>
 
       <section aria-labelledby="hobbies-heading">
@@ -117,7 +123,6 @@
       </footer>
     </main>
     <script src="/assets/js/site.config.js"></script>
-    <script src="/assets/js/ambient-bg.js"></script>
     <script src="/assets/js/main.js"></script>
   </body>
 </html>

@@ -20,8 +20,6 @@
     if (!button) return;
     var dark = isDarkTheme();
     button.setAttribute("aria-pressed", dark ? "true" : "false");
-    button.setAttribute("aria-label", dark ? "Go to light theme" : "Go to dark theme");
-    button.textContent = dark ? "Go Light" : "Go Dark";
   }
 
   var themeToggle = document.querySelector("[data-theme-toggle]");
@@ -60,6 +58,7 @@
       }
       slides.forEach(function (slideEl, i) {
         var hidden = i !== index;
+        slideEl.inert = hidden;
         slideEl.setAttribute("aria-hidden", hidden ? "true" : "false");
         slideEl.setAttribute(
           "aria-label",
@@ -110,13 +109,6 @@
   }
 
   var config = window.SITE_CONFIG || {};
-  var socialClassMap = {
-    telegram: "social-link--telegram",
-    instagram: "social-link--instagram",
-    facebook: "social-link--facebook",
-    strava: "social-link--strava",
-    wandrerearth: "social-link--wandrer"
-  };
 
   var yearNode = document.querySelector("[data-current-year]");
   if (yearNode) {
@@ -148,9 +140,10 @@
     }
   });
 
-  var blogLink = document.querySelector("[data-blog-link]");
-  if (blogLink && config.blogUrl) {
-    blogLink.setAttribute("href", config.blogUrl);
+  if (config.blogUrl) {
+    document.querySelectorAll("[data-blog-link]").forEach(function (link) {
+      link.href = config.blogUrl;
+    });
   }
 
   var socialList = document.querySelector("[data-social-links]");
@@ -160,29 +153,12 @@
       var li = document.createElement("li");
       li.className = "social-item";
       var a = document.createElement("a");
-      var normalizedLabel = item.label.toLowerCase().replace(/[^a-z0-9]/g, "");
-      a.className = "social-link " + (socialClassMap[normalizedLabel] || "");
+      a.className = "social-link";
       a.href = item.url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
 
-      var badge = document.createElement("span");
-      badge.className = "social-badge";
-      badge.textContent = item.label
-        .split(/[\s.]+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(function (part) {
-          return part[0].toUpperCase();
-        })
-        .join("");
-
-      var label = document.createElement("span");
-      label.className = "social-label";
-      label.textContent = item.label;
-
-      a.appendChild(badge);
-      a.appendChild(label);
+      a.textContent = item.label;
       li.appendChild(a);
       socialList.appendChild(li);
     });
@@ -231,7 +207,7 @@
       var yearStart = start.year;
       var yearEnd = end.year;
       for (var year = yearStart; year <= yearEnd; year++) {
-        if (year !== yearStart && year !== yearEnd && year % 2 !== 0) {
+        if (year !== yearStart && year !== yearEnd && (year % 2 !== 0 || yearEnd - year < 2)) {
           continue;
         }
         var label = document.createElement("span");
