@@ -37,29 +37,28 @@
         </div>
       </header>
 
-      <section class="hero card balance-hero" aria-labelledby="balance-title">
-        <h1 id="balance-title">Work / Life Balance</h1>
-        <p class="muted">My work-life balance based on how I describe myself on this personal site.</p>
-      </section>
-
-      <section aria-labelledby="balance-chart-title">
-        <h2 id="balance-chart-title">Text Volume Split</h2>
-        <div class="balance-chart card" data-balance-chart>
-          <div class="balance-column balance-column--work">
-            <div class="balance-column-title">Work</div>
-            <div class="cube-field cube-field--work" data-cube-field="work"></div>
-            <p class="balance-meta" data-balance-meta="work">Characters: ...</p>
+      <section class="balance" aria-labelledby="balance-title" data-balance-chart>
+        <h1 id="balance-title">Work <em>vs.</em> Life</h1>
+        <p>How much space does each side of my life take up on this site?</p>
+        <div class="instrument" aria-live="polite">
+          <a href="/work" class="reading work">
+            Work
+            <strong data-share="work">—</strong>
+            <span data-count="work"></span>
+          </a>
+          <div class="dial">
+            <strong data-total>—</strong>
+            <span>characters</span>
           </div>
-          <div class="balance-column balance-column--life">
-            <div class="balance-column-title">Life</div>
-            <div class="cube-field cube-field--life" data-cube-field="life"></div>
-            <p class="balance-meta" data-balance-meta="life">Characters: ...</p>
-          </div>
+          <a href="/life" class="reading life">
+            Life
+            <strong data-share="life">—</strong>
+            <span data-count="life"></span>
+          </a>
         </div>
-        <p class="muted balance-ratio" data-balance-ratio>Loading ratio...</p>
-        <p class="muted balance-fallback" data-balance-fallback hidden>
-          Could not auto-read page text in this environment. Open via local server or GitHub Pages to see live ratio.
-        </p>
+        <label><input type="checkbox" checked disabled data-projects-toggle /> Include projects on Life</label>
+        <p class="method">Each tick represents 1% of the text on the two pages. Spaces count too.</p>
+        <p data-balance-fallback hidden>Showing the last saved count.</p>
       </section>
 
       <footer class="site-footer">

@@ -129,7 +129,14 @@
   var ownerNodes = document.querySelectorAll("[data-owner-name]");
   ownerNodes.forEach(function (node) {
     if (config.ownerName) {
-      node.textContent = config.ownerName;
+      const surname = node.querySelector("em");
+      const split = config.ownerName.lastIndexOf(" ");
+      if (surname && split > 0) {
+        surname.textContent = config.ownerName.slice(split + 1);
+        node.replaceChildren(config.ownerName.slice(0, split + 1), surname);
+      } else {
+        node.textContent = config.ownerName;
+      }
     }
   });
 
@@ -230,105 +237,53 @@
     }
   }
 
-  function normalizeText(value) {
-    return (value || "").replace(/\s+/g, " ").trim();
+  const balance = document.querySelector("[data-balance-chart]");
+  if (!balance) return;
+
+  const includeProjects = balance.querySelector("[data-projects-toggle]");
+
+  function characterCount(main) {
+    return main.textContent.replace(/\s+/g, " ").trim().length;
   }
 
-  function extractVisibleChars(htmlText) {
-    var parser = new DOMParser();
-    var doc = parser.parseFromString(htmlText, "text/html");
-    var main = doc.querySelector("main") || doc.body;
-    if (!main) return 0;
-    var nodes = main.querySelectorAll("script, style, noscript");
-    nodes.forEach(function (node) {
-      node.remove();
-    });
-    return normalizeText(main.textContent).length;
+  async function readPage(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error("Page unavailable");
+    const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+    const main = doc.querySelector("main");
+    main.querySelectorAll("script, style, noscript").forEach(node => node.remove());
+    return main;
   }
 
-  function renderCubes(container, count, variant) {
-    if (!container) return;
-    container.innerHTML = "";
-    for (var i = 0; i < count; i++) {
-      var cube = document.createElement("span");
-      cube.className = "cube cube--" + variant;
-      cube.style.opacity = String(0.62 + Math.random() * 0.34);
-      cube.style.transform = "translateY(" + (Math.random() * 2 - 1) + "px)";
-      container.appendChild(cube);
+  function showBalance(counts) {
+    const life = includeProjects.checked ? counts.life : counts.lifeWithoutProjects;
+    const total = counts.work + life;
+    const workShare = counts.work / total * 100;
+    balance.style.setProperty("--split", workShare + "%");
+    balance.querySelector("[data-total]").textContent = total.toLocaleString("en");
+    for (const [page, count] of Object.entries({ work: counts.work, life })) {
+      balance.querySelector('[data-share="' + page + '"]').textContent =
+        (count / total * 100).toFixed(1) + "%";
+      balance.querySelector('[data-count="' + page + '"]').textContent =
+        count.toLocaleString("en") + " characters";
     }
   }
 
-  var balanceChart = document.querySelector("[data-balance-chart]");
-  if (balanceChart) {
-    var workField = document.querySelector('[data-cube-field="work"]');
-    var lifeField = document.querySelector('[data-cube-field="life"]');
-    var workMeta = document.querySelector('[data-balance-meta="work"]');
-    var lifeMeta = document.querySelector('[data-balance-meta="life"]');
-    var ratioNode = document.querySelector("[data-balance-ratio]");
-    var fallbackNode = document.querySelector("[data-balance-fallback]");
-
-    function applyBalanceFromCounts(workChars, lifeChars, fromSnapshot) {
-      var totalChars = Math.max(1, workChars + lifeChars);
-      var totalCubes = 220;
-      var workCubes = Math.max(8, Math.round((workChars / totalChars) * totalCubes));
-      var lifeCubes = Math.max(8, totalCubes - workCubes);
-
-      renderCubes(workField, workCubes, "work");
-      renderCubes(lifeField, lifeCubes, "life");
-
-      if (workMeta) {
-        workMeta.textContent = "Characters: " + workChars.toLocaleString();
-      }
-      if (lifeMeta) {
-        lifeMeta.textContent = "Characters: " + lifeChars.toLocaleString();
-      }
-      if (ratioNode) {
-        var line =
-          "Work/Life ratio by text volume: " +
-          (workChars / totalChars * 100).toFixed(1) +
-          "% / " +
-          (lifeChars / totalChars * 100).toFixed(1) +
-          "%";
-        if (fromSnapshot) {
-          line += " (embedded snapshot — use HTTP server for live counts)";
-        }
-        ratioNode.textContent = line;
-      }
-      if (fallbackNode) {
-        fallbackNode.hidden = !fromSnapshot;
-        if (fromSnapshot) {
-          fallbackNode.textContent =
-            "Fetch to /work / /life is blocked in this context (common with file://). Showing cubes and ratio from an embedded character snapshot in site.config.js.";
-        }
-      }
+  async function loadBalance() {
+    let counts;
+    try {
+      const [work, life] = await Promise.all([readPage("/work/"), readPage("/life/")]);
+      counts = { work: characterCount(work), life: characterCount(life) };
+      life.querySelector("#projects").remove();
+      counts.lifeWithoutProjects = characterCount(life);
+    } catch {
+      counts = config.balanceCharCounts;
+      balance.querySelector("[data-balance-fallback]").hidden = false;
     }
-
-    Promise.all([fetch("/work"), fetch("/life")])
-      .then(function (responses) {
-        return Promise.all(
-          responses.map(function (response) {
-            if (!response.ok) {
-              throw new Error("Fetch failed");
-            }
-            return response.text();
-          })
-        );
-      })
-      .then(function (pages) {
-        applyBalanceFromCounts(extractVisibleChars(pages[0]), extractVisibleChars(pages[1]), false);
-      })
-      .catch(function () {
-        var snap = config.balanceCharCounts;
-        if (snap && typeof snap.work === "number" && typeof snap.life === "number") {
-          applyBalanceFromCounts(snap.work, snap.life, true);
-        } else {
-          if (fallbackNode) {
-            fallbackNode.hidden = false;
-          }
-          if (ratioNode) {
-            ratioNode.textContent = "Ratio unavailable in current context.";
-          }
-        }
-      });
+    showBalance(counts);
+    includeProjects.disabled = !counts.lifeWithoutProjects;
+    includeProjects.addEventListener("change", () => showBalance(counts));
   }
+
+  loadBalance();
 })();
