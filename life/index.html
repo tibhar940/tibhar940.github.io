@@ -6,7 +6,7 @@
       if (location.hash === "#projects") location.replace("/projects/");
       (function () {
         try {
-          if (localStorage.getItem("theme") === "light") delete document.documentElement.dataset.theme;
+          if (localStorage.getItem("terminal.theme") === "light") delete document.documentElement.dataset.theme;
         } catch (e) {}
       })();
     </script>

@@ -127,8 +127,17 @@ section .blog { margin-top: 8px; }
 .split span { display: block; }
 input[type="checkbox"] { accent-color: var(--accent); }
 label { cursor: pointer; }
-.descriptions { color: var(--muted); font-size: 14px; }
-.descriptions:has(input:not(:checked)) + .tree p { display: none; }
+.descriptions {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.descriptions:has(input:not(:checked)) + .tree p,
+.descriptions:has(input:not(:checked)) ~ p,
+main:has(.descriptions input:not(:checked)) :is(.carousel-slide-tagline, .carousel-slide-list) {
+  display: none;
+}
 .balance .muted { margin-top: 12px; }
 
 footer {

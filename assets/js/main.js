@@ -1,5 +1,5 @@
 (function () {
-  var THEME_STORAGE_KEY = "theme";
+  var THEME_STORAGE_KEY = "terminal.theme";
 
   function isDarkTheme() {
     return document.documentElement.dataset.theme === "dark";
@@ -40,7 +40,7 @@
     var nextBtn = achievementsCarousel.querySelector("[data-carousel-next]");
     var dotButtons = achievementsCarousel.querySelectorAll("[data-carousel-dot]");
     var liveRegion = achievementsCarousel.querySelector("[data-carousel-live]");
-    var total = slides.length;
+    const slideCount = slides.length;
     var index = 0;
 
     function slideTitle(slideEl) {
@@ -49,7 +49,7 @@
     }
 
     function go(to) {
-      index = ((to % total) + total) % total;
+      index = ((to % slideCount) + slideCount) % slideCount;
       if (track) {
         track.style.transform = "translateX(-" + index * 100 + "%)";
       }
@@ -62,7 +62,7 @@
         slideEl.setAttribute("aria-hidden", hidden ? "true" : "false");
         slideEl.setAttribute(
           "aria-label",
-          slideTitle(slideEl) + ", slide " + (i + 1) + " of " + total
+          slideTitle(slideEl) + ", slide " + (i + 1) + " of " + slideCount
         );
       });
       dotButtons.forEach(function (dot) {
@@ -77,7 +77,7 @@
       });
       if (liveRegion) {
         liveRegion.textContent =
-          "Slide " + (index + 1) + " of " + total + ": " + slideTitle(slides[index]);
+          "Slide " + (index + 1) + " of " + slideCount + ": " + slideTitle(slides[index]);
       }
     }
 
