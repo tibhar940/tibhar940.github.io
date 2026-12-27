@@ -31,81 +31,51 @@
     });
   }
 
-  var achievementsCarousel = document.querySelector("[data-achievements-carousel]");
-  if (achievementsCarousel) {
-    var track = achievementsCarousel.querySelector("[data-carousel-track]");
-    var carouselViewport = achievementsCarousel.querySelector(".carousel-viewport");
-    var slides = achievementsCarousel.querySelectorAll("[data-carousel-slide]");
-    var prevBtn = achievementsCarousel.querySelector("[data-carousel-prev]");
-    var nextBtn = achievementsCarousel.querySelector("[data-carousel-next]");
-    var dotButtons = achievementsCarousel.querySelectorAll("[data-carousel-dot]");
-    var liveRegion = achievementsCarousel.querySelector("[data-carousel-live]");
-    const slideCount = slides.length;
-    var index = 0;
+  const tabList = document.querySelector(".achievement-tabs");
+  if (tabList) {
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+    const descriptions = document.querySelector(".descriptions input");
 
-    function slideTitle(slideEl) {
-      var heading = slideEl.querySelector("h3");
-      return heading ? heading.textContent.trim() : "Slide";
+    function selectTab(selected) {
+      tabs.forEach((tab, index) => {
+        const active = tab === selected;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[index].hidden = !active;
+      });
     }
 
-    function go(to) {
-      index = ((to % slideCount) + slideCount) % slideCount;
-      if (track) {
-        track.style.transform = "translateX(-" + index * 100 + "%)";
-      }
-      if (carouselViewport) {
-        carouselViewport.scrollTop = 0;
-      }
-      slides.forEach(function (slideEl, i) {
-        var hidden = i !== index;
-        slideEl.inert = hidden;
-        slideEl.setAttribute("aria-hidden", hidden ? "true" : "false");
-        slideEl.setAttribute(
-          "aria-label",
-          slideTitle(slideEl) + ", slide " + (i + 1) + " of " + slideCount
-        );
-      });
-      dotButtons.forEach(function (dot) {
-        var dotIdx = Number(dot.getAttribute("data-carousel-index"));
-        var on = dotIdx === index;
-        dot.setAttribute("aria-selected", on ? "true" : "false");
-        if (on) {
-          dot.setAttribute("aria-current", "true");
-        } else {
-          dot.removeAttribute("aria-current");
-        }
-      });
-      if (liveRegion) {
-        liveRegion.textContent =
-          "Slide " + (index + 1) + " of " + slideCount + ": " + slideTitle(slides[index]);
-      }
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        go(index - 1);
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        go(index + 1);
-      });
-    }
-    dotButtons.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        go(Number(dot.getAttribute("data-carousel-index")));
-      });
+    tabs.forEach((tab, index) => {
+      panels[index].setAttribute("role", "tabpanel");
+      panels[index].setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("click", () => selectTab(tab));
     });
-    achievementsCarousel.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        go(index - 1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        go(index + 1);
-      }
+    tabList.addEventListener("keydown", event => {
+      const index = tabs.indexOf(event.target);
+      const positions = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      const next = tabs[positions[event.key]];
+      if (!next) return;
+      event.preventDefault();
+      selectTab(next);
+      next.focus();
     });
-    go(0);
+
+    function syncDescriptions() {
+      tabList.parentElement.querySelectorAll("details").forEach(role => {
+        role.open = descriptions.checked;
+      });
+    }
+
+    descriptions.addEventListener("change", syncDescriptions);
+    syncDescriptions();
+    selectTab(tabs[0]);
+    tabList.hidden = false;
   }
 
   var config = window.SITE_CONFIG || {};
