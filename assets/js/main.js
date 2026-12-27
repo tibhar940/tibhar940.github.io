@@ -142,57 +142,60 @@
     return ym.year * 12 + (ym.month - 1);
   }
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, num));
-  }
+  const timeline = document.querySelector("[data-timeline]");
+  if (timeline) {
+    const axis = timeline.querySelector(".timeline-axis");
+    const rows = Array.from(timeline.querySelectorAll(".timeline-row"));
+    const start = Math.min(...rows.map(row => monthIndex(parseYm(row.dataset.start))));
+    const end = monthIndex(parseYm("present")) + 1;
+    const duration = end - start;
 
-  var gantt = document.querySelector("[data-gantt]");
-  if (gantt) {
-    var start = parseYm(gantt.getAttribute("data-range-start"));
-    var end = parseYm(gantt.getAttribute("data-range-end"));
-    var startIdx = monthIndex(start);
-    var endIdx = monthIndex(end);
-    var total = Math.max(1, endIdx - startIdx + 1);
-
-    var bars = gantt.querySelectorAll(".gantt-bar");
-    bars.forEach(function (bar) {
-      var barStart = parseYm(bar.getAttribute("data-start"));
-      var barEnd = parseYm(bar.getAttribute("data-end"));
-      var barStartIdx = Math.max(startIdx, monthIndex(barStart));
-      var barEndIdx = Math.min(endIdx, monthIndex(barEnd));
-      var leftPct = ((barStartIdx - startIdx) / total) * 100;
-      var widthPct = ((barEndIdx - barStartIdx + 1) / total) * 100;
-      bar.style.left = leftPct + "%";
-      bar.style.width = Math.max(widthPct, 1.6) + "%";
-    });
-
-    var axis = gantt.querySelector("[data-gantt-axis]");
-    if (axis) {
-      axis.innerHTML = "";
-      var yearStart = start.year;
-      var yearEnd = end.year;
-      for (var year = yearStart; year <= yearEnd; year++) {
-        if (year !== yearStart && year !== yearEnd && (year % 2 !== 0 || yearEnd - year < 2)) {
-          continue;
-        }
-        var label = document.createElement("span");
-        label.className = "gantt-year";
-        label.textContent = String(year);
-        var leftPct;
-        if (year === yearStart) {
-          leftPct = 0;
-          label.classList.add("gantt-year--start");
-        } else if (year === yearEnd) {
-          leftPct = 100;
-          label.classList.add("gantt-year--end");
-        } else {
-          var idx = monthIndex({ year: year, month: 1 });
-          leftPct = ((idx - startIdx) / total) * 100;
-        }
-        label.style.left = clamp(leftPct, 0, 100) + "%";
-        axis.appendChild(label);
-      }
+    function selectRow(selected) {
+      rows.forEach(row => {
+        const active = row === selected;
+        row.setAttribute("aria-pressed", String(active));
+        document.getElementById(row.getAttribute("aria-controls")).hidden = !active;
+      });
     }
+
+    function drawTimeline() {
+      const width = axis.clientWidth;
+      if (!width) return;
+      const columns = Math.max(1, Math.floor(width / (width < 380 ? 9 : 10)));
+      const startYear = Math.floor(start / 12);
+      const step = Math.max(3, Math.ceil(duration / 12 / Math.max(1, Math.floor(width / 85))));
+      axis.replaceChildren();
+
+      function tick(text, month) {
+        const label = document.createElement("span");
+        label.textContent = text;
+        label.style.left = (month - start) / duration * 100 + "%";
+        axis.append(label);
+      }
+
+      tick(startYear, start);
+      for (let year = startYear + step; year * 12 < end; year += step) {
+        if ((end - year * 12) / duration * width >= 46) tick(year, year * 12);
+      }
+      tick("Now", end);
+
+      // Round both boundaries to the same grid, including the last month of each role.
+      const column = month => Math.round((month - start) / duration * columns);
+      rows.forEach(row => {
+        const first = Math.min(columns - 1, column(monthIndex(parseYm(row.dataset.start))));
+        const last = Math.max(first + 1, column(monthIndex(parseYm(row.dataset.end)) + 1));
+        const symbol = row.classList.contains("mentoring") ? "=" : "#";
+        const track = row.querySelector(".timeline-track");
+        const active = document.createElement("b");
+        active.textContent = symbol.repeat(last - first);
+        track.style.letterSpacing = "calc(" + width / columns + "px - 1ch)";
+        track.replaceChildren(".".repeat(first), active, ".".repeat(columns - last));
+      });
+    }
+
+    rows.forEach(row => row.addEventListener("click", () => selectRow(row)));
+    selectRow(rows[0]);
+    new ResizeObserver(drawTimeline).observe(axis);
   }
 
   const balance = document.querySelector("[data-balance-chart]");
