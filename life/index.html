@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <script>
       if (location.hash === "#projects") location.replace("/projects/");
       (function () {
         try {
-          if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+          if (localStorage.getItem("theme") === "light") delete document.documentElement.dataset.theme;
         } catch (e) {}
       })();
     </script>
@@ -19,44 +19,32 @@
     <link rel="stylesheet" href="/assets/css/main.css" />
   </head>
   <body>
-    <main class="container">
-      <header class="site-header">
-        <a class="brand" href="/work" aria-label="Aleksei Samoilov home">AS<span>.</span></a>
-        <div class="site-header-end">
-          <nav class="nav" aria-label="Main navigation">
-            <a href="/work">Work</a>
-            <a aria-current="page" href="/life">Life</a>
-            <a href="/projects/">Projects</a>
-            <a href="/balance" aria-label="Balance easter egg">Balance</a>
-          </nav>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
-              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
-            </svg>
-          </button>
-        </div>
-      </header>
+    <header class="site-header">
+      <a class="machine" href="/work/"><i aria-hidden="true"></i>tibhar940@cyprus: ~</a>
+      <nav aria-label="Main navigation">
+        <a href="/work/">Work</a>
+        <a aria-current="page" href="/life/">Life</a>
+        <a href="/projects/">Projects</a>
+        <a href="/balance/">Balance</a>
+        <a class="blog" data-blog-link href="https://t.me/pyureshka_s_kotletkoi" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+      </nav>
+    </header>
 
-      <section class="hero">
-        <div>
-          <p class="eyebrow">Outside work</p>
-          <h1 data-owner-name>Aleksei <em>Samoilov</em></h1>
-          <p class="intro">I live in Limassol with my family, train for triathlons and write a personal blog in Russian.</p>
-          <div class="actions">
-            <a class="button" href="/projects/">My projects</a>
-            <a data-blog-link href="https://t.me/pyureshka_s_kotletkoi">Read blog</a>
-          </div>
-        </div>
-        <div class="portrait-frame">
-          <img class="portrait" src="/assets/images/avatar-main.png" alt="Portrait of Aleksei Samoilov" width="640" height="640" />
-        </div>
-      </section>
+    <div class="profile">
+      <img src="/assets/images/avatar-main.png" alt="Aleksei Samoilov" width="140" height="140" />
+      <div>
+        <div class="cmd">whoami</div>
+        <h1 data-owner-name>Aleksei Samoilov</h1>
+        <p class="role"><span data-role>Lead Data Analyst</span> <span class="separator">·</span> <strong>AI/ML enthusiast</strong></p>
+        <p class="city">Limassol, Cyprus</p>
+      </div>
+    </div>
 
+    <main>
       <section aria-labelledby="about-heading">
-        <h2 id="about-heading">About</h2>
+        <h2 class="cmd" id="about-heading">cat life/about.md</h2>
         <p>
-          I am a <span data-role>Senior Data Analyst</span> from Russia, currently living in Limassol, Cyprus.
+          I am a <span data-role>Lead Data Analyst</span> from Russia, currently living in Limassol, Cyprus.
           I focus on making data practical, clear, and useful for decision-making. I live in Cyprus with my wife and our little son.
         </p>
         <p>
@@ -74,20 +62,20 @@
       </section>
 
       <section aria-labelledby="social-heading">
-        <h2 id="social-heading">Elsewhere</h2>
+        <h2 class="cmd" id="social-heading">ls life/social/</h2>
         <ul class="social-list" data-social-links>
           <li class="social-item"><a class="social-link" href="https://t.me/tibhar940">Telegram</a></li>
         </ul>
       </section>
 
       <section aria-labelledby="blog-heading">
-        <h2 id="blog-heading">Blog</h2>
+        <h2 class="cmd" id="blog-heading">cat life/blog.md</h2>
         <p>Since 2022, I have been writing a personal blog in Russian.</p>
-        <a class="button" data-blog-link href="https://t.me/pyureshka_s_kotletkoi" target="_blank" rel="noopener noreferrer">Read Blog</a>
+        <a class="blog" data-blog-link href="https://t.me/pyureshka_s_kotletkoi" target="_blank" rel="noopener noreferrer">Пюрешка с котлеткой ↗</a>
       </section>
 
       <section aria-labelledby="hobbies-heading">
-        <h2 id="hobbies-heading">Interests</h2>
+        <h2 class="cmd" id="hobbies-heading">ls life/interests/</h2>
         <div class="chips">
           <span class="chip">Triathlon</span>
           <span class="chip">Running</span>
@@ -101,16 +89,15 @@
         </div>
       </section>
 
-      <section aria-labelledby="work-link-heading">
-        <h2 id="work-link-heading">Work Side</h2>
-        <p>If you are here for my professional background, start with the work page.</p>
-        <a class="button" href="/work">Go to Work</a>
-      </section>
-
-      <footer class="site-footer">
-        <span>&copy; <span data-current-year></span> <span data-owner-name>Aleksei Samoilov</span></span>
-      </footer>
+      <div class="links next"><a href="/projects/">My projects →</a><a href="/work/">Work →</a></div>
     </main>
+
+    <footer>
+      <span>tibhar940<span class="dir">:~/life</span> $ <i aria-hidden="true"></i></span>
+      <button type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="true">
+        <span class="light">Light theme</span><span class="dark">Dark theme</span>
+      </button>
+    </footer>
     <script src="/assets/js/site.config.js"></script>
     <script src="/assets/js/main.js"></script>
   </body>

@@ -1,12 +1,12 @@
 window.SITE_CONFIG = {
   /** Fallback when fetch("/work") fails (e.g. file://). Update if main text on those pages changes a lot. */
   balanceCharCounts: {
-    work: 4103,
-    life: 2339,
-    lifeWithoutProjects: 1494
+    work: 3953,
+    life: 2166,
+    lifeWithoutProjects: 1272
   },
   ownerName: "Aleksei Samoilov",
-  role: "Senior Data Analyst",
+  role: "Lead Data Analyst",
   cvUrl: "/assets/docs/cv.pdf",
   socialLinks: [
     { label: "Telegram", url: "https://t.me/tibhar940" },

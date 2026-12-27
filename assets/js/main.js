@@ -110,11 +110,6 @@
 
   var config = window.SITE_CONFIG || {};
 
-  var yearNode = document.querySelector("[data-current-year]");
-  if (yearNode) {
-    yearNode.textContent = String(new Date().getFullYear());
-  }
-
   var cvLinks = document.querySelectorAll("[data-cv-link]");
   cvLinks.forEach(function (link) {
     if (!config.cvUrl) {
@@ -129,14 +124,7 @@
   var ownerNodes = document.querySelectorAll("[data-owner-name]");
   ownerNodes.forEach(function (node) {
     if (config.ownerName) {
-      const surname = node.querySelector("em");
-      const split = config.ownerName.lastIndexOf(" ");
-      if (surname && split > 0) {
-        surname.textContent = config.ownerName.slice(split + 1);
-        node.replaceChildren(config.ownerName.slice(0, split + 1), surname);
-      } else {
-        node.textContent = config.ownerName;
-      }
+      node.textContent = config.ownerName;
     }
   });
 
@@ -276,11 +264,10 @@
         readPage("/work/"), readPage("/life/"), readPage("/projects/")
       ]);
       const lifeWithoutProjects = characterCount(life);
-      // Count only the gallery section, excluding the repeated navigation and footer.
       counts = {
         work: characterCount(work),
         lifeWithoutProjects,
-        life: lifeWithoutProjects + 1 + characterCount(projects.querySelector("#projects"))
+        life: lifeWithoutProjects + 1 + characterCount(projects)
       };
     } catch {
       counts = config.balanceCharCounts;

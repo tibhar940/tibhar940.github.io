@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <script>
       (function () {
         try {
-          if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+          if (localStorage.getItem("theme") === "light") delete document.documentElement.dataset.theme;
         } catch (e) {}
       })();
     </script>
@@ -18,70 +18,80 @@
     <link rel="stylesheet" href="/assets/css/main.css" />
   </head>
   <body>
-    <main class="container">
-      <header class="site-header">
-        <a class="brand" href="/work" aria-label="Aleksei Samoilov home">AS<span>.</span></a>
-        <div class="site-header-end">
-          <nav class="nav" aria-label="Main navigation">
-            <a href="/work">Work</a>
-            <a href="/life">Life</a>
-            <a aria-current="page" href="/projects/">Projects</a>
-            <a href="/balance" aria-label="Balance easter egg">Balance</a>
-          </nav>
-          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
-              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
-            </svg>
-          </button>
-        </div>
-      </header>
+    <header class="site-header">
+      <a class="machine" href="/work/"><i aria-hidden="true"></i>tibhar940@cyprus: ~</a>
+      <nav aria-label="Main navigation">
+        <a href="/work/">Work</a>
+        <a href="/life/">Life</a>
+        <a aria-current="page" href="/projects/">Projects</a>
+        <a href="/balance/">Balance</a>
+        <a class="blog" data-blog-link href="https://t.me/pyureshka_s_kotletkoi" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+      </nav>
+    </header>
 
+    <div class="profile">
+      <img src="/assets/images/avatar-work.png" alt="Aleksei Samoilov" width="140" height="140" />
+      <div>
+        <div class="cmd">whoami</div>
+        <h1 data-owner-name>Aleksei Samoilov</h1>
+        <p class="role"><span data-role>Lead Data Analyst</span> <span class="separator">·</span> <strong>AI/ML enthusiast</strong></p>
+        <p class="city">Limassol, Cyprus</p>
+      </div>
+    </div>
+
+    <main>
       <section id="projects" aria-labelledby="projects-heading">
-        <h1 id="projects-heading">Projects</h1>
-        <div class="gallery">
-          <a class="project" href="https://ded-chitaet-cy.asamoilov.eu/">
-            <img src="/assets/images/projects/grandpa-reads.webp" width="1200" height="750" alt="" />
-            <h2>Grandpa Reads</h2>
-            <p>Daily Cyprus news in simple Greek for A2–B2 learners, with Russian translations, vocabulary and a weekly podcast.</p>
-          </a>
-          <a class="project" href="https://cyprus-incidents.asamoilov.eu/">
-            <img src="/assets/images/projects/incidents.webp" width="1200" height="750" alt="" />
-            <h2>Cyprus Incident Monitor</h2>
-            <p>Explore crashes, fires and burglaries reported in Cypriot newspapers, with a source for each incident.</p>
-          </a>
-          <a class="project" href="https://cyprus-lenta.asamoilov.eu/">
-            <img src="/assets/images/projects/news.webp" width="1200" height="750" alt="" loading="lazy" />
-            <h2>Good News, Bad News</h2>
-            <p>Two feeds and a sentiment index show the mood of Cyprus news. Filter stories by city or topic.</p>
-          </a>
-          <a class="project" href="https://cyprus-naturalisation.deekpeek.org/">
-            <img src="/assets/images/projects/naturalisation.webp" width="1200" height="750" alt="" loading="lazy" />
-            <h2>Cyprus Naturalisation</h2>
-            <p>Follow trends in citizenship applications through notices of intent published in Cypriot newspapers.</p>
-          </a>
-          <a class="project" href="https://cyprus-obituaries.deekpeek.org/">
-            <img src="/assets/images/projects/obituaries.webp" width="1200" height="750" alt="" loading="lazy" />
-            <h2>Cyprus Obituaries</h2>
-            <p>Two decades of death, funeral and memorial notices from the Cypriot press, analysed in aggregate.</p>
-          </a>
-          <a class="project" href="https://cyprus-press-ai-adoption.asamoilov.eu/">
-            <img src="/assets/images/projects/press-ai.webp" width="1200" height="750" alt="" loading="lazy" />
-            <h2>AI Adoption in the Cyprus Press</h2>
-            <p>Compare word frequencies across five newspapers and explore the shift in language that began in 2024.</p>
-          </a>
-          <a class="project" href="https://raketa.asamoilov.eu/">
-            <img src="/assets/images/projects/raketa.webp" width="1200" height="750" alt="" loading="lazy" />
-            <h2>Raketa</h2>
-            <p>An interactive collection of working watch dials from the Petrodvorets Watch Factory.</p>
-          </a>
+        <h2 class="cmd" id="projects-heading">tree projects/</h2>
+        <label class="descriptions"><input type="checkbox" /> Show descriptions</label>
+        <div class="tree">
+          <div>
+            <h3>~/cyprus-press</h3>
+            <ul>
+              <li>
+                <a href="https://ded-chitaet-cy.asamoilov.eu/" target="_blank" rel="noopener noreferrer">Grandpa Reads</a>
+                <p>Daily Cyprus news in simple Greek for A2–B2 learners, with Russian translations, vocabulary and a weekly podcast.</p>
+              </li>
+              <li>
+                <a href="https://cyprus-incidents.asamoilov.eu/" target="_blank" rel="noopener noreferrer">Cyprus Incident Monitor</a>
+                <p>Explore crashes, fires and burglaries reported in Cypriot newspapers, with a source for each incident.</p>
+              </li>
+              <li>
+                <a href="https://cyprus-lenta.asamoilov.eu/" target="_blank" rel="noopener noreferrer">Good News, Bad News</a>
+                <p>Two feeds and a sentiment index show the mood of Cyprus news. Filter stories by city or topic.</p>
+              </li>
+              <li>
+                <a href="https://cyprus-naturalisation.deekpeek.org/" target="_blank" rel="noopener noreferrer">Cyprus Naturalisation</a>
+                <p>Follow trends in citizenship applications through notices of intent published in Cypriot newspapers.</p>
+              </li>
+              <li>
+                <a href="https://cyprus-obituaries.deekpeek.org/" target="_blank" rel="noopener noreferrer">Cyprus Obituaries</a>
+                <p>Two decades of death, funeral and memorial notices from the Cypriot press, analysed in aggregate.</p>
+              </li>
+              <li>
+                <a href="https://cyprus-press-ai-adoption.asamoilov.eu/" target="_blank" rel="noopener noreferrer">AI Adoption in the Cyprus Press</a>
+                <p>Compare word frequencies across five newspapers and explore the shift in language that began in 2024.</p>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>~/watches</h3>
+            <ul>
+              <li>
+                <a href="https://raketa.asamoilov.eu/" target="_blank" rel="noopener noreferrer">Raketa</a>
+                <p>An interactive collection of working watch dials from the Petrodvorets Watch Factory.</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
-
-      <footer class="site-footer">
-        <span>&copy; <span data-current-year></span> <span data-owner-name>Aleksei Samoilov</span></span>
-      </footer>
     </main>
+
+    <footer>
+      <span>tibhar940<span class="dir">:~/projects</span> $ <i aria-hidden="true"></i></span>
+      <button type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="true">
+        <span class="light">Light theme</span><span class="dark">Dark theme</span>
+      </button>
+    </footer>
     <script src="/assets/js/site.config.js"></script>
     <script src="/assets/js/main.js"></script>
   </body>
