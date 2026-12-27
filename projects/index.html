@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore my projects on Cyprus news, Greek language learning, media research and vintage watches." />
+    <meta property="og:title" content="Projects | Aleksei Samoilov" />
+    <meta property="og:description" content="Explore my projects on Cyprus news, Greek language learning, media research and vintage watches." />
+    <meta property="og:type" content="website" />
+    <title>Projects | Aleksei Samoilov</title>
+    <link rel="stylesheet" href="/assets/css/main.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="site-header">
+        <a class="brand" href="/work" aria-label="Aleksei Samoilov home">AS<span>.</span></a>
+        <div class="site-header-end">
+          <nav class="nav" aria-label="Main navigation">
+            <a href="/work">Work</a>
+            <a href="/life">Life</a>
+            <a aria-current="page" href="/projects/">Projects</a>
+            <a href="/balance" aria-label="Balance easter egg">Balance</a>
+          </nav>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h1 id="projects-heading">Projects</h1>
+        <div class="gallery">
+          <a class="project" href="https://ded-chitaet-cy.asamoilov.eu/">
+            <img src="/assets/images/projects/grandpa-reads.webp" width="1200" height="750" alt="" />
+            <h2>Grandpa Reads</h2>
+            <p>Daily Cyprus news in simple Greek for A2–B2 learners, with Russian translations, vocabulary and a weekly podcast.</p>
+          </a>
+          <a class="project" href="https://cyprus-incidents.asamoilov.eu/">
+            <img src="/assets/images/projects/incidents.webp" width="1200" height="750" alt="" />
+            <h2>Cyprus Incident Monitor</h2>
+            <p>Explore crashes, fires and burglaries reported in Cypriot newspapers, with a source for each incident.</p>
+          </a>
+          <a class="project" href="https://cyprus-lenta.asamoilov.eu/">
+            <img src="/assets/images/projects/news.webp" width="1200" height="750" alt="" loading="lazy" />
+            <h2>Good News, Bad News</h2>
+            <p>Two feeds and a sentiment index show the mood of Cyprus news. Filter stories by city or topic.</p>
+          </a>
+          <a class="project" href="https://cyprus-naturalisation.deekpeek.org/">
+            <img src="/assets/images/projects/naturalisation.webp" width="1200" height="750" alt="" loading="lazy" />
+            <h2>Cyprus Naturalisation</h2>
+            <p>Follow trends in citizenship applications through notices of intent published in Cypriot newspapers.</p>
+          </a>
+          <a class="project" href="https://cyprus-obituaries.deekpeek.org/">
+            <img src="/assets/images/projects/obituaries.webp" width="1200" height="750" alt="" loading="lazy" />
+            <h2>Cyprus Obituaries</h2>
+            <p>Two decades of death, funeral and memorial notices from the Cypriot press, analysed in aggregate.</p>
+          </a>
+          <a class="project" href="https://cyprus-press-ai-adoption.asamoilov.eu/">
+            <img src="/assets/images/projects/press-ai.webp" width="1200" height="750" alt="" loading="lazy" />
+            <h2>AI Adoption in the Cyprus Press</h2>
+            <p>Compare word frequencies across five newspapers and explore the shift in language that began in 2024.</p>
+          </a>
+          <a class="project" href="https://raketa.asamoilov.eu/">
+            <img src="/assets/images/projects/raketa.webp" width="1200" height="750" alt="" loading="lazy" />
+            <h2>Raketa</h2>
+            <p>An interactive collection of working watch dials from the Petrodvorets Watch Factory.</p>
+          </a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>&copy; <span data-current-year></span> <span data-owner-name>Aleksei Samoilov</span></span>
+      </footer>
+    </main>
+    <script src="/assets/js/site.config.js"></script>
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

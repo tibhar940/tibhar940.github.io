@@ -2,7 +2,7 @@ window.SITE_CONFIG = {
   /** Fallback when fetch("/work") fails (e.g. file://). Update if main text on those pages changes a lot. */
   balanceCharCounts: {
     work: 4103,
-    life: 2346,
+    life: 2339,
     lifeWithoutProjects: 1494
   },
   ownerName: "Aleksei Samoilov",

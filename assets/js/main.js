@@ -272,10 +272,16 @@
   async function loadBalance() {
     let counts;
     try {
-      const [work, life] = await Promise.all([readPage("/work/"), readPage("/life/")]);
-      counts = { work: characterCount(work), life: characterCount(life) };
-      life.querySelector("#projects").remove();
-      counts.lifeWithoutProjects = characterCount(life);
+      const [work, life, projects] = await Promise.all([
+        readPage("/work/"), readPage("/life/"), readPage("/projects/")
+      ]);
+      const lifeWithoutProjects = characterCount(life);
+      // Count only the gallery section, excluding the repeated navigation and footer.
+      counts = {
+        work: characterCount(work),
+        lifeWithoutProjects,
+        life: lifeWithoutProjects + 1 + characterCount(projects.querySelector("#projects"))
+      };
     } catch {
       counts = config.balanceCharCounts;
       balance.querySelector("[data-balance-fallback]").hidden = false;
